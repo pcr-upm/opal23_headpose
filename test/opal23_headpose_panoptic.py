@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Alejandro Cobo'
 __email__ = 'alejandro.cobo@upm.es'
@@ -47,7 +47,7 @@ def main():
     composite.load(Modes.TEST)
     sr.target_dist = 1.0  # Bounding box not enlarged
     anno_matrix_array, pred_matrix_array = [], []
-    for i in tqdm(range(len(anns)), file=sys.stdout):
+    for i in tqdm(list(range(len(anns))), file=sys.stdout):
         pred = copy.deepcopy(anns[i])
         composite.process(anns[i], pred)
         for idx in range(len(pred.images[0].objects)):

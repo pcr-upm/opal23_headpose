@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 # -*- coding: UTF-8 -*-
 __author__ = 'Alejandro Cobo'
 __email__ = 'alejandro.cobo@upm.es'
@@ -68,7 +68,7 @@ def process_frame(composite, filename, show_viewer, save_image, viewer, delay, d
             obj.headpose = Rotation.from_euler('YXZ', line['pose'], degrees=True).as_matrix()
             for lnd in line['landmarks']:
                 name = list(mapping.keys())[next((ids for ids, xs in enumerate(mapping.values()) for x in xs if x == lnd['label']), None)]
-                lp = next((elem for part in lps.keys() for elem in part if elem.value == name), None)
+                lp = next((elem for part in list(lps.keys()) for elem in part if elem.value == name), None)
                 obj.add_landmark(GenericLandmark(lnd['label'], lp, lnd['pos'], lnd['visible'], lnd['confidence']), lps[type(lp)])
             img_ann.add_object(obj)
     else:
